@@ -25,6 +25,7 @@ h1{margin:0;font:700 clamp(32px,7vw,52px)/1.05 Unbounded,sans-serif}.panel p{mar
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 button{min-height:46px;padding:0 20px;border:0;border-radius:8px;background:#2a3035;color:var(--ink);font:700 16px "Red Hat Text",system-ui,sans-serif;cursor:pointer}
 button:hover{background:#3a4248}button:focus-visible{outline:3px solid var(--ice);outline-offset:2px}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.row span{min-width:52px;font-weight:700}#note{color:#ffd9a0}
 .go{background:var(--hot);color:#16060a;padding:0 30px;min-height:54px;font-size:18px}.go:hover{background:#ff6876}
 dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 22px;max-width:900px;font-size:15px}dl div{display:flex;gap:8px}dt{font-weight:700;flex:none}dd{margin:0;opacity:.85}
 #touch{position:fixed;inset:0;display:none}body.play.touch #touch{display:block}#touch button{position:absolute;padding:0;width:62px;height:62px;border-radius:50%;background:#2a3035b0;font-size:14px;touch-action:none}
@@ -38,7 +39,9 @@ body.touch #guns{right:14px;bottom:auto;top:12px}body.touch #life{bottom:14px}bo
 <div id="guns"></div><div id="say" role="status"></div><div id="foe">Dorn<i><u></u></i></div><svg id="arrow" viewBox="0 0 26 26"><path d="M13 2 24 24 13 18 2 24Z" fill="#ff3d4f"/></svg></div>
 <div id="touch"><button id="tf" type="button" style="right:22px;bottom:120px;width:78px;height:78px;background:#ff3d4fb0">Vuur</button><button id="tw" type="button" style="right:112px;bottom:104px">Wapen</button><button id="tu" type="button" style="right:22px;bottom:212px">Omhoog</button><button id="td" type="button" style="right:96px;bottom:182px">Omlaag</button><button id="tp" type="button" style="left:14px;top:132px;height:46px;border-radius:8px">Pauze</button></div>
 <section class="panel" id="menu"><h1 id="ttl">Tegenlicht</h1><p id="txt">Eén tegenstander, acht hallen, dertien tunnels en overal wapens. Schakel Dorn vijf keer uit voordat Dorn jou te pakken heeft.</p>
-<div class="row" id="lev" role="group" aria-label="Moeilijkheid"><button type="button" id="l0">Rustig</button><button type="button" id="l1">Normaal</button><button type="button" id="l2">Fel</button></div>
+<div class="row" id="lev" role="group" aria-label="Moeilijkheid"><span>Dorn</span><button type="button" id="l0">Rustig</button><button type="button" id="l1">Normaal</button><button type="button" id="l2">Fel</button></div>
+<div class="row" role="group" aria-label="Beeldkwaliteit"><span>Beeld</span><button type="button" id="q0">Zuinig</button><button type="button" id="q1">Normaal</button><button type="button" id="q2">Mooi</button></div>
+<p id="note" role="status" hidden></p>
 <div class="row"><button class="go" id="go" type="button" disabled>Laden</button><button id="snd" type="button">Geluid uit</button></div>
 <dl class="keys"><div><dt>Muis</dt><dd>richten, klik is vuren</dd></div><div><dt>W A S D</dt><dd>vliegen</dd></div><div><dt>Spatie en C</dt><dd>omhoog, omlaag</dd></div><div><dt>Q en E</dt><dd>rollen</dd></div><div><dt>Shift</dt><dd>turbo</dd></div><div><dt>1 t/m 6, wiel</dt><dd>wapen kiezen</dd></div><div><dt>V</dt><dd>camera wisselen</dd></div><div><dt>P of Esc</dt><dd>pauze</dd></div></dl></section>
 <script src="vendor/three/three.min.js"></script>

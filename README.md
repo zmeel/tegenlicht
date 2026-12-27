@@ -39,6 +39,10 @@ Alles wat het spel nodig heeft zit in `app`, dus het werkt ook zonder internet. 
 
 Op een aanraakscherm verschijnen er knoppen in beeld.
 
+## Beeldkwaliteit
+
+In het menu kies je Zuinig, Normaal of Mooi. Het spel begint op Normaal en verlaagt het detail zelf als je computer het niet bijhoudt. Blijft het te zwaar, dan pauzeert het. Is het spel onverwacht gestopt, dan start het de volgende keer in de zuinige stand. In het pauzemenu zie je hoeveel beelden per seconde je haalt.
+
 ## Wapens
 
 | Wapen | Werking |
