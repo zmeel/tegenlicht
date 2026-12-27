@@ -126,7 +126,7 @@ def dorn():
         T=Matrix.Translation((s*.42,0,0))@Matrix.Rotation(s*-.3,4,'Z')
         def cr(off,th,m,a0,a1,n,w0=1,ri=0):
             for i in range(n):
-                A=a0+(a1-a0)*i/n; E=a0+(a1-a0)*(i+1)/n-.012; pr=[]
+                A=a0+(a1-a0)*i/n; E=a0+(a1-a0)*(i+1)/n-.003; pr=[]
                 for a in(A,E):
                     w=.62*math.cos(a/sp*math.pi*.96)*w0+.07
                     for rr,y in((1.9+off,.16),(1.9+off,-.16),(1.9-w-off,-.05),(1.9-w-off,.05)): pr.append(T@V((s*(math.cos(a)*rr-.9),y*th,math.sin(a)*rr)))

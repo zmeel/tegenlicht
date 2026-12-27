@@ -59,6 +59,7 @@ In het menu kies je Zuinig, Normaal of Mooi. Het spel begint op Normaal en verla
 - `app/index.html`: pagina, menu en weergave in beeld
 - `app/world.js`: level, botsingen, materialen, schepen en wapenmodellen
 - `app/game.js`: vliegen, wapens, Dorn, effecten, geluid en invoer
+- `app/models.js` en `app/tex/`: schepen, wapens en wandpanelen, vooraf gemaakt in Blender met `film/export.py`
 - `app/vendor/`: Three.js 0.128 (MIT) en de lettertypen Unbounded en Red Hat Text (SIL Open Font License), met hun licenties
 - `film/`: script en resultaat van de filmische stills
 
@@ -74,3 +75,11 @@ python grade.py still.npy still.png 0.85
 ```
 
 Het eerste getal kiest de scène (1, 2 of 3), daarna volgen de schaal in procenten en het aantal samples.
+
+## Modellen en panelen opnieuw maken
+
+```sh
+python film/export.py models app/models.js
+python film/export.py panels a app/tex
+python film/export.py panels b app/tex
+```

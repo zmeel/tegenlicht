@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8"><title>Tegenlicht duel</title>
-<meta name="claude:search" content="Tegenlicht is een originele, speelbare 3D-actiegame: een gewichtloos duel tussen jouw schip en één computerrivaal in de tunnels van een ondergrondse lichtcentrale. Je vliegt vrij in alle richtingen, pakt overal wapens op en wint met vijf treffers. Moderne, glanzende stijl met wit, ijsblauw en rood licht; werkt met muis en toetsenbord of met aanraking.">
+<meta name="claude:search" content="Tegenlicht is een originele, speelbare 3D-actiegame: een gewichtloos duel tussen jouw schip en één computerrivaal in de tunnels van een ondergrondse lichtcentrale. Je vliegt vrij in alle richtingen, pakt overal wapens op en wint met vijf treffers. Filmische stijl met warm lamplicht, ijsblauwe en rode gloed; werkt met muis en toetsenbord of met aanraking.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="vendor/fonts/fonts.css" rel="stylesheet">
 <style>
@@ -51,5 +51,9 @@ body.touch #guns{right:14px;bottom:auto;top:12px}body.touch #life{bottom:14px}bo
 <script src="vendor/three/RenderPass.js"></script>
 <script src="vendor/three/ShaderPass.js"></script>
 <script src="vendor/three/UnrealBloomPass.js"></script>
-<script src="world.js"></script><script src="game.js"></script>
+<script src="models.js"></script>
+<script>
+const IMG={};{const go=document.getElementById('go'),names=['a','b'].flatMap(k=>['col','nrm','orm','emi'].map(n=>k+'-'+n));let n=0;
+Promise.all(names.map(k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{IMG[k]=i;go.textContent=`Laden ${++n} van ${names.length}`;ok()};i.onerror=no;i.src='tex/'+k+'.jpg'}))).then(async()=>{for(const f of['world.js','game.js'])await new Promise((ok,no)=>{const s=document.createElement('script');s.src=f;s.onload=ok;s.onerror=no;document.body.append(s)})}).catch(()=>{go.textContent='Laden mislukt, ververs de pagina'})}
+</script>
 </body></html>
