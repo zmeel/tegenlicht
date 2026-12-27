@@ -35,6 +35,7 @@ Alles wat het spel nodig heeft zit in `app`, dus het werkt ook zonder internet. 
 | Shift | turbo |
 | 1 t/m 6, muiswiel | wapen kiezen |
 | V | camera wisselen |
+| H | volledig of rustig scherm |
 | P, Esc | pauze |
 
 Op een aanraakscherm verschijnen er knoppen in beeld.
