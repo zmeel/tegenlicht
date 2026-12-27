@@ -54,6 +54,6 @@ body.touch #guns{right:14px;bottom:auto;top:12px}body.touch #life{bottom:14px}bo
 <script src="models.js"></script>
 <script>
 const IMG={};{const go=document.getElementById('go'),names=['a','b'].flatMap(k=>['col','nrm','orm','emi'].map(n=>k+'-'+n));let n=0;
-Promise.all(names.map(k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{IMG[k]=i;go.textContent=`Laden ${++n} van ${names.length}`;ok()};i.onerror=no;i.src='tex/'+k+'.jpg'}))).then(async()=>{for(const f of['world.js','game.js'])await new Promise((ok,no)=>{const s=document.createElement('script');s.src=f;s.onload=ok;s.onerror=no;document.body.append(s)})}).catch(()=>{go.textContent='Laden mislukt, ververs de pagina'})}
+Promise.all(names.map(k=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{IMG[k]=i;go.textContent=`Laden ${++n} van ${names.length}`;ok()};i.onerror=no;i.src='tex/'+k+'.jpg'}))).then(async()=>{for(const f of['world.js','game.js'])await new Promise((ok,no)=>{const s=document.createElement('script');s.src=f;s.onload=ok;s.onerror=no;document.body.append(s)});if(!window.tl)go.textContent='Je browser kan geen 3D tonen (WebGL)'}).catch(()=>{go.textContent='Laden mislukt, ververs de pagina'})}
 </script>
 </body></html>

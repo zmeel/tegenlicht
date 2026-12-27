@@ -41,7 +41,7 @@ Op een aanraakscherm verschijnen er knoppen in beeld.
 
 ## Beeldkwaliteit
 
-In het menu kies je Zuinig, Normaal of Mooi. Het spel herkent welke videokaart actief is: op een Intel-kaart, zonder videokaart of bij twijfel begint het op Zuinig, anders op Normaal. Je eigen keuze wordt per soort videokaart onthouden, alleen in je browser. Het spel verlaagt het detail zelf als je computer het niet bijhoudt. Blijft het te zwaar, dan pauzeert het. Is het spel onverwacht gestopt, dan start het de volgende keer in de zuinige stand. In het pauzemenu zie je hoeveel beelden per seconde je haalt.
+In het menu kies je Zuinig, Normaal of Mooi. Het spel herkent welke videokaart actief is: op een Intel-kaart, zonder videokaart of bij twijfel begint het op Zuinig, anders op Normaal. Je eigen keuze wordt per soort videokaart onthouden, alleen in je browser. Het spel verlaagt het detail zelf als je computer het niet bijhoudt, en verhoogt het weer tot je eigen keuze zodra het een tijdje soepel loopt. Blijft het te zwaar, dan pauzeert het. Is het spel onverwacht gestopt, dan start het de volgende keer in de zuinige stand. In het pauzemenu zie je hoeveel beelden per seconde je haalt.
 
 ## Wapens
 
