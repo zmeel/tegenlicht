@@ -3,12 +3,13 @@
 // In a game together against Dorn, the first player's browser runs Dorn.
 const NET=(()=>{
 const num=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(v=>Number.isFinite(v)&&Math.abs(v)<1e4),r3=v=>Math.round(v*1000)/1000;
-const n={open:false,side:0,name:'Speler',go:0,peerPaused:false,heard:0,lobby:null,cb:null};let ws=null,tries=0;
+const n={open:false,side:0,name:'Speler',go:0,peerPaused:false,heard:0,lobby:null,slow:false,cb:null};let ws=null,tries=0;
 n.send=m=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(m))};
 n.connect=cb=>{n.cb=cb;if(typeof WebSocket==='undefined'||!/^http/.test(location.protocol)||!window.TOGETHER)return;let was=false;try{ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws')}catch(e){return}
 ws.onopen=()=>{was=n.open=true;tries=0;cb.lobby();cb.open()};ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(m&&typeof m.t==='string')take(m)};ws.onclose=()=>{n.open=false;n.lobby=null;cb.lobby();cb.gone('bye');if(was||tries)if(tries++<20)setTimeout(()=>n.connect(cb),3000)}};
 const take=m=>{const c=n.cb;n.heard=performance.now();
-if(m.t==='lobby'){n.lobby=m;c.lobby()}
+if(m.t==='lobby'){n.lobby=m;n.slow=false;c.lobby()}
+else if(m.t==='slow'){n.slow=true;n.lobby=null;c.lobby()}
 else if(m.t==='pair'){n.name=String(m.name||'Speler').slice(0,14);n.side=m.side?1:0;n.peerPaused=false;c.pair(m.mode==='coop'?'coop':'versus',[0,1,2].includes(m.lv)?m.lv:1)}
 else if(m.t==='bye'||m.t==='ended')c.gone(m.t);
 else if(m.t==='p')n.peerPaused=!!m.v;

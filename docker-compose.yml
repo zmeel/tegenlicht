@@ -2,6 +2,16 @@ services:
   tegenlicht:
     build: .
     image: tegenlicht
+    # Alleen deze computer zelf kan bij poort 8080; bezoekers komen via de reverse proxy.
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
+    environment:
+      # De proxy op deze computer mag het adres van de bezoeker doorgeven.
+      TRUSTED_PROXY: gateway
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
     restart: unless-stopped

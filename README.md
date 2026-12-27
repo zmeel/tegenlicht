@@ -14,7 +14,7 @@ Met Docker:
 docker compose up -d --build
 ```
 
-Open daarna http://localhost:8080.
+Open daarna http://localhost:8080 op dezelfde computer. Vanaf andere apparaten kom je er alleen via een reverse proxy bij, zie Op een Synology-NAS.
 
 Zonder Docker, met Node.js 20 of nieuwer:
 
@@ -27,15 +27,35 @@ Een eenvoudige webserver die alleen de map `app` toont werkt ook, maar dan kun j
 
 ## Samen spelen
 
-1. Start het spel op één computer en zoek het IP-adres van die computer op. Op een Mac: `ipconfig getifaddr en0`.
-2. De tweede speler opent in hetzelfde netwerk `http://IP-adres:8080`.
-3. Kies allebei Tegen elkaar of Samen tegen Dorn en klik op Start.
+1. Kies in het menu Tegen elkaar of Samen tegen Dorn.
+2. Klik op Kopieer link en stuur die naar je medespeler, of laat dezelfde code van zes tekens invullen.
+3. Klik allebei op Start.
 
 Je speelt tegen Dorn tot de ander ook start. Daarna begint na drie tellen een nieuw duel. Wie het eerst op Start klikte, bepaalt de speelvorm en hoe sterk Dorn is. Vertrekt de ander, dan speel je verder tegen Dorn. Met Alleen kan niemand meedoen.
 
+Alleen wie dezelfde code heeft, kan meedoen en ziet je naam. De code blijft gelijk tot je op Nieuwe code klikt.
+
 Samen tegen Dorn tellen jullie punten bij elkaar op. Dorn kan dan meer hebben, en je kunt elkaar niet raken.
 
-De server geeft alleen berichten tussen twee spelers door. Hij bewaart niets, heeft geen wachtwoord en controleert niet op valsspelen. Hij is bedoeld voor je eigen netwerk.
+## Op een Synology-NAS
+
+1. Zet deze map op de NAS en maak er in Container Manager een project van, of voer in die map `docker compose up -d --build` uit. Voor het bouwen is internet nodig.
+2. Maak in DSM bij Configuratiescherm, Aanmeldingsportaal, Geavanceerd, Reverse Proxy een regel. Bron: https met een eigen subdomein. Doel: http, `localhost`, poort 8080.
+3. Kies in die regel bij Aangepaste koptekst voor Maken, WebSocket.
+4. Zet in je router alleen de https-poort van de NAS open, niet poort 8080.
+
+Zie je in het menu de keuze Samen, dan staat het goed. Ontbreekt die, controleer dan stap 3. Het spel moet op een eigen subdomein staan, niet in een submap.
+
+Een andere reverse proxy moet hetzelfde doen: `Host` ongewijzigd doorgeven, WebSocket doorlaten en het bezoekersadres achteraan `X-Forwarded-For` zetten.
+
+Wil je het zonder proxy in je eigen netwerk gebruiken, zet dan in `docker-compose.yml` de poort op `"8080:8080"` en haal `TRUSTED_PROXY` weg.
+
+## Veiligheid
+
+- De pagina zelf is voor iedereen met het adres te openen. Meedoen kan alleen met de code.
+- De server geeft alleen berichten tussen twee spelers door en bewaart niets. In het logboek staan geweigerde verbindingen met een ingekort adres.
+- Per bezoeker zijn er hooguit zes verbindingen, en berichten en codes proberen zijn begrensd.
+- De server houdt onmogelijk hoge schade tegen. Met een aangepaste browser kan iemand nog steeds valsspelen, dus speel met mensen die je vertrouwt.
 
 ## Besturing
 
@@ -71,9 +91,10 @@ In het menu kies je Zuinig, Normaal of Mooi. Alleen op Mooi zie je lichtstralen 
 ## Indeling
 
 - `app/index.html`: pagina, menu en weergave in beeld
+- `app/start.js`: laadt de panelen en daarna het spel
 - `app/world.js`: level, botsingen, materialen, schepen en wapenmodellen
 - `app/net.js`: samen spelen, de kant van de browser
-- `server/server.js`: webserver die ook twee spelers koppelt
+- `server/server.js`: webserver die twee spelers met dezelfde code koppelt
 - `app/game.js`: vliegen, wapens, Dorn, effecten, geluid en invoer
 - `app/models.js` en `app/tex/`: schepen, wapens en wandpanelen, vooraf gemaakt in Blender met `film/export.py`
 - `app/vendor/`: Three.js 0.128 (MIT) en de lettertypen Unbounded en Red Hat Text (SIL Open Font License), met hun licenties
