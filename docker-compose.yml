@@ -1,0 +1,7 @@
+services:
+  tegenlicht:
+    build: .
+    image: tegenlicht
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

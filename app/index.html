@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Tegenlicht duel</title>
+<meta name="claude:search" content="Tegenlicht is een originele, speelbare 3D-actiegame: een gewichtloos duel tussen jouw schip en één computerrivaal in de tunnels van een ondergrondse lichtcentrale. Je vliegt vrij in alle richtingen, pakt overal wapens op en wint met vijf treffers. Moderne, glanzende stijl met wit, ijsblauw en rood licht; werkt met muis en toetsenbord of met aanraking.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="vendor/fonts/fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f3f5f4;--bg:#0b0d0f;--hot:#ff3d4f;--ice:#9fe8ff}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 "Red Hat Text",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;inset:0;pointer-events:none;visibility:hidden;text-shadow:0 1px 5px #000b}body.play #hud{visibility:visible}
+#aim{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px}
+#score{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;font-weight:700;white-space:nowrap}
+#score b{font:700 30px/1 Unbounded,sans-serif}#score b+b,#score .r{color:#ff8691}
+#map{position:absolute;left:14px;top:12px;width:clamp(104px,15vw,170px);aspect-ratio:1}
+#life{position:absolute;left:18px;bottom:18px;width:min(230px,38vw)}
+#life label{display:flex;justify-content:space-between;font-weight:700}#life i{display:block;height:9px;margin:2px 0 8px;background:#0009;border-radius:5px;overflow:hidden}#life i u{display:block;height:100%;border-radius:5px;background:var(--ink)}#life i.s u{background:var(--ice)}
+#guns{position:absolute;right:18px;bottom:18px;display:grid;gap:3px;text-align:right;font-size:15px}#guns div{opacity:.45}#guns .has{opacity:.85}#guns .on{opacity:1;font-weight:700;font-size:20px}#guns .on span{font-size:26px;margin-left:8px}
+#say{position:absolute;left:50%;top:27%;transform:translateX(-50%);font-weight:700;font-size:20px;text-align:center;transition:opacity .3s;width:90vw}
+#foe{position:absolute;left:0;top:0;width:76px;margin-left:-38px;text-align:center;font-size:13px;font-weight:700;color:#ff9aa4;visibility:hidden}#foe i{display:block;height:4px;background:#0009;border-radius:2px}#foe u{display:block;height:100%;background:var(--hot);border-radius:2px}
+#arrow{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;visibility:hidden}
+.panel{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:clamp(18px,4vw,52px);background:linear-gradient(0deg,#0b0d0ff5 12%,#0b0d0fa8 52%,#0b0d0f00 88%);overflow:auto}
+.panel>*{flex:none}[hidden]{display:none!important}
+h1{margin:0;font:700 clamp(32px,7vw,52px)/1.05 Unbounded,sans-serif}.panel p{margin:0;max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{min-height:46px;padding:0 20px;border:0;border-radius:8px;background:#2a3035;color:var(--ink);font:700 16px "Red Hat Text",system-ui,sans-serif;cursor:pointer}
+button:hover{background:#3a4248}button:focus-visible{outline:3px solid var(--ice);outline-offset:2px}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.go{background:var(--hot);color:#16060a;padding:0 30px;min-height:54px;font-size:18px}.go:hover{background:#ff6876}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 22px;max-width:900px;font-size:15px}dl div{display:flex;gap:8px}dt{font-weight:700;flex:none}dd{margin:0;opacity:.85}
+#touch{position:fixed;inset:0;display:none}body.play.touch #touch{display:block}#touch button{position:absolute;padding:0;width:62px;height:62px;border-radius:50%;background:#2a3035b0;font-size:14px;touch-action:none}
+body.touch #guns{right:14px;bottom:auto;top:12px}body.touch #life{bottom:14px}body.touch .keys{display:none}
+@media(max-width:600px){#score{top:auto;bottom:122px;left:18px;transform:none;gap:8px}#score b{font-size:22px}}
+</style></head><body>
+<canvas id="gl" aria-label="Speelveld"></canvas>
+<div id="hud"><svg id="aim" viewBox="0 0 44 44"><g fill="none" stroke="#f3f5f4" stroke-width="2"><path d="M22 4a18 18 0 0 1 15.600 9M37.600 31a18 18 0 0 1-31.200 0M6.400 13A18 18 0 0 1 22 4" opacity=".55"/></g><circle cx="22" cy="22" r="2.200" fill="#f3f5f4"/><path id="hitx" d="M12 12l5 5M32 12l-5 5M12 32l5-5M32 32l-5-5" stroke="#ff3d4f" stroke-width="3" opacity="0"/></svg>
+<div id="score"><span>Jij</span><b id="s0">0</b><b id="s1">0</b><span class="r">Dorn</span></div><canvas id="map"></canvas>
+<div id="life"><label><span>Schild</span><span id="shn"></span></label><i class="s"><u id="shb"></u></i><label><span>Romp</span><span id="hpn"></span></label><i><u id="hpb"></u></i></div>
+<div id="guns"></div><div id="say" role="status"></div><div id="foe">Dorn<i><u></u></i></div><svg id="arrow" viewBox="0 0 26 26"><path d="M13 2 24 24 13 18 2 24Z" fill="#ff3d4f"/></svg></div>
+<div id="touch"><button id="tf" type="button" style="right:22px;bottom:120px;width:78px;height:78px;background:#ff3d4fb0">Vuur</button><button id="tw" type="button" style="right:112px;bottom:104px">Wapen</button><button id="tu" type="button" style="right:22px;bottom:212px">Omhoog</button><button id="td" type="button" style="right:96px;bottom:182px">Omlaag</button><button id="tp" type="button" style="left:14px;top:132px;height:46px;border-radius:8px">Pauze</button></div>
+<section class="panel" id="menu"><h1 id="ttl">Tegenlicht</h1><p id="txt">Eén tegenstander, acht hallen, dertien tunnels en overal wapens. Schakel Dorn vijf keer uit voordat Dorn jou te pakken heeft.</p>
+<div class="row" id="lev" role="group" aria-label="Moeilijkheid"><button type="button" id="l0">Rustig</button><button type="button" id="l1">Normaal</button><button type="button" id="l2">Fel</button></div>
+<div class="row"><button class="go" id="go" type="button" disabled>Laden</button><button id="snd" type="button">Geluid uit</button></div>
+<dl class="keys"><div><dt>Muis</dt><dd>richten, klik is vuren</dd></div><div><dt>W A S D</dt><dd>vliegen</dd></div><div><dt>Spatie en C</dt><dd>omhoog, omlaag</dd></div><div><dt>Q en E</dt><dd>rollen</dd></div><div><dt>Shift</dt><dd>turbo</dd></div><div><dt>1 t/m 6, wiel</dt><dd>wapen kiezen</dd></div><div><dt>V</dt><dd>camera wisselen</dd></div><div><dt>P of Esc</dt><dd>pauze</dd></div></dl></section>
+<script src="vendor/three/three.min.js"></script>
+<script src="vendor/three/CopyShader.js"></script>
+<script src="vendor/three/LuminosityHighPassShader.js"></script>
+<script src="vendor/three/EffectComposer.js"></script>
+<script src="vendor/three/RenderPass.js"></script>
+<script src="vendor/three/ShaderPass.js"></script>
+<script src="vendor/three/UnrealBloomPass.js"></script>
+<script src="world.js"></script><script src="game.js"></script>
+</body></html>
