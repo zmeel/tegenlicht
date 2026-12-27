@@ -1,3 +1,4 @@
 .git
 film
 *.md
+node_modules
