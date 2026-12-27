@@ -12,7 +12,7 @@ if(m.t==='lobby'){n.lobby=m;n.slow=false;c.lobby()}
 else if(m.t==='slow'){n.slow=true;n.lobby=null;c.lobby()}
 else if(m.t==='pair'){n.name=String(m.name||'Speler').slice(0,14);n.side=m.side?1:0;n.peerPaused=false;c.pair(m.mode==='coop'?'coop':'versus',[0,1,2].includes(m.lv)?m.lv:1)}
 else if(m.t==='bye'||m.t==='ended')c.gone(m.t);
-else if(m.t==='p')n.peerPaused=!!m.v;
+else if(m.t==='p'){n.peerPaused=!!m.v;if(!m.v&&m.n)n.go=performance.now()+3000}
 else if(m.t==='s'){if(num(m.a,14))c.ship(0,m.a);if(num(m.f,14))c.ship(1,m.f)}
 else if(m.t==='f'){if(num(m.p,3)&&num(m.d,3)&&Number.isInteger(m.k)&&m.k>=0&&m.k<6)c.fire(m.w?1:0,m.k,m.p,m.d)}
 else if(m.t==='h'){if(Number.isFinite(m.d)&&m.d>0)c.hit(Math.min(80,m.d))}

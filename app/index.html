@@ -35,8 +35,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 "Red Hat T
 #drop{position:absolute;left:-70px;top:0;width:140px;text-align:center;font-size:13px;font-weight:700;visibility:hidden}
 #arrow{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px;visibility:hidden}
 .plain #perf{visibility:hidden}.plain #riv,.plain #drop,.plain #life,.plain #guns{display:none}.plain #dash{grid-template-columns:28vh}.plain.chase #dash{grid-template-columns:28vh 29.500em}
-.panel{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:clamp(18px,4vw,52px);background:linear-gradient(0deg,#0b0d0ff5 12%,#0b0d0fa8 52%,#0b0d0f00 88%);overflow:auto}
-.panel>*{flex:none}[hidden]{display:none!important}
+.panel{position:fixed;inset:0;display:flex;flex-direction:column;gap:14px;padding:clamp(18px,4vw,52px);background:linear-gradient(0deg,#0b0d0ff5 12%,#0b0d0fa8 52%,#0b0d0f00 88%);overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
+/* an auto margin keeps the menu low, yet lets a small screen scroll up to the top */
+.panel>*{flex:none}.panel>:first-child{margin-top:auto}[hidden]{display:none!important}
 h1{margin:0;font:700 clamp(32px,7vw,52px)/1.05 Unbounded,sans-serif}.panel p{margin:0;max-width:62ch}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 button{min-height:46px;padding:0 20px;border:0;border-radius:8px;background:#2a3035;color:var(--ink);font:700 16px "Red Hat Text",system-ui,sans-serif;cursor:pointer}
@@ -68,7 +69,7 @@ body.touch #riv{display:none}body.touch .keys{display:none}
 <div class="row" id="room"><label for="code">Code</label><input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" id="cl">Kopieer link</button><button type="button" id="cn">Nieuwe code</button><label class="nm">Naam<input id="nm" maxlength="14" autocomplete="nickname" placeholder="Speler"></label></div><p id="lob" role="status"></p></div>
 <p id="note" role="status" hidden></p>
 <div class="row"><button class="go" id="go" type="button" disabled>Laden</button><button id="leave" type="button" hidden>Stop samen spelen</button><button id="snd" type="button">Geluid uit</button></div>
-<dl class="keys"><div><dt>Muis</dt><dd>richten, klik is vuren</dd></div><div><dt>W A S D</dt><dd>vliegen</dd></div><div><dt>Spatie en C</dt><dd>omhoog, omlaag</dd></div><div><dt>Q en E</dt><dd>rollen</dd></div><div><dt>Shift</dt><dd>turbo</dd></div><div><dt>1 t/m 6, wiel</dt><dd>wapen kiezen</dd></div><div><dt>V</dt><dd>camera wisselen</dd></div><div><dt>H</dt><dd>scherm vol of rustig</dd></div><div><dt>P of Esc</dt><dd>pauze</dd></div></dl></section>
+<dl class="keys"><div><dt>Muis</dt><dd>richten, klik is vuren</dd></div><div><dt>W A S D</dt><dd>vliegen</dd></div><div><dt>Spatie en C</dt><dd>omhoog, omlaag</dd></div><div><dt>Q en E</dt><dd>rollen</dd></div><div><dt>Shift</dt><dd>turbo</dd></div><div><dt>1 t/m 6, wiel</dt><dd>wapen kiezen</dd></div><div><dt>V</dt><dd>camera wisselen</dd></div><div><dt>H</dt><dd>scherm vol of rustig</dd></div><div><dt>P of Esc</dt><dd>pauze</dd></div><div><dt>M</dt><dd>muis los</dd></div></dl></section>
 <script src="vendor/three/three.min.js"></script>
 <script src="vendor/three/CopyShader.js"></script>
 <script src="vendor/three/LuminosityHighPassShader.js"></script>

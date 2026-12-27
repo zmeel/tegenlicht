@@ -33,6 +33,10 @@ Een eenvoudige webserver die alleen de map `app` toont werkt ook, maar dan kun j
 
 Je speelt tegen Dorn tot de ander ook start. Daarna begint na drie tellen een nieuw duel. Wie het eerst op Start klikte, bepaalt de speelvorm en hoe sterk Dorn is. Vertrekt de ander, dan speel je verder tegen Dorn. Met Alleen kan niemand meedoen.
 
+Tijdens een pauze blijf je beschikbaar. Doet er iemand mee, dan begint het duel pas als jij op Verder klikt.
+
+Testen op één computer kan met twee vensters naast elkaar. Druk op M om de muis los te maken en klik in het andere venster om daar te sturen.
+
 Alleen wie dezelfde code heeft, kan meedoen en ziet je naam. De code blijft gelijk tot je op Nieuwe code klikt.
 
 Samen tegen Dorn tellen jullie punten bij elkaar op. Dorn kan dan meer hebben, en je kunt elkaar niet raken.
@@ -70,6 +74,7 @@ Wil je het zonder proxy in je eigen netwerk gebruiken, zet dan in `docker-compos
 | V | camera wisselen |
 | H | volledig of rustig scherm |
 | P, Esc | pauze |
+| M | muis los zonder pauze, als je samen speelt |
 
 Op een aanraakscherm verschijnen er knoppen in beeld.
 
